@@ -7,7 +7,7 @@ public class ComplianceFlag
     [Key]
     public int Id { get; set; }
 
-    // Lives in FarmerApi's database, so we only store the id (no foreign key).
+    
     [Required]
     public int SupplyRequestId { get; set; }
 
@@ -17,7 +17,7 @@ public class ComplianceFlag
     [Required, MaxLength(500)]
     public string Reason { get; set; } = string.Empty;
 
-    // Open or Resolved
+    
     [Required, MaxLength(20)]
     public string Status { get; set; } = "Open";
 
