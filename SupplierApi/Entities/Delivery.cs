@@ -7,7 +7,7 @@ public class Delivery
     [Key]
     public int Id { get; set; }
 
-   
+  
     [Required]
     public int QuotationId { get; set; }
     public Quotation? Quotation { get; set; }
@@ -15,7 +15,7 @@ public class Delivery
     [Required]
     public int SupplyRequestId { get; set; }
 
-    
+   
     [Required, MaxLength(20)]
     public string Status { get; set; } = "Scheduled";
 
