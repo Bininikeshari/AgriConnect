@@ -8,7 +8,7 @@ public class Quotation
     [Key]
     public int Id { get; set; }
 
-  
+   
     [Required]
     public int SupplyRequestId { get; set; }
 
@@ -20,6 +20,8 @@ public class Quotation
 
     [Column(TypeName = "decimal(18,2)")]
     public decimal TotalPrice { get; set; }
+
+    public int StockQuantity { get; set; }
 
     public int DeliveryDays { get; set; }
 
