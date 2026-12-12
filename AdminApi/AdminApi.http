@@ -1,6 +1,7 @@
-@AdminApi_HostAddress = http://localhost:5149
+@AdminApi_HostAddress = http://localhost:5004
 
-GET {{AdminApi_HostAddress}}/weatherforecast/
+GET {{AdminApi_HostAddress}}/api/users
 Accept: application/json
+Authorization: Bearer {{token}}
 
 ###
