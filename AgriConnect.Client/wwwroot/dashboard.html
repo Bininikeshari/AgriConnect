@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgriConnect | Dashboard</title>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+        <div class="brand">
+            Agri<span>Connect</span>
+            <div id="role-title" class="role-title"></div>
+        </div>
+
+        <nav id="nav"></nav>
+
+        <div class="sidebar-footer">
+            <div id="who-name" class="who-name"></div>
+            <div id="who-role" class="who-role"></div>
+
+            <button id="logout" class="btn small" type="button">
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <div class="content">
+
+        <!-- ================= PAGE HEADER ================= -->
+
+        <header class="page-header">
+
+            <button id="menu-toggle"
+                    class="menu-toggle"
+                    type="button"
+                    aria-label="Menu">
+                &#9776;
+            </button>
+
+            <h1 id="page-title"></h1>
+
+            <button id="notification-bell"
+                    class="notification-bell hidden"
+                    type="button"
+                    aria-label="Notifications">
+
+                &#128276;
+
+                <span id="notification-count"
+                      class="notification-count hidden">
+                    0
+                </span>
+
+            </button>
+
+        </header>
+
+        <main class="main">
+
+            <!-- ================= FARMER ================= -->
+
+            <section id="farmer" class="hidden">
+
+                <p id="request-message" class="error"></p>
+
+                <!-- Farmer overview -->
+
+                <div class="view panel hidden" data-title="Overview">
+                    <div id="farmer-overview" class="cards"></div>
+                </div>
+
+                <!-- Supply requests -->
+
+                <div class="view panel hidden" data-title="Supply requests">
+
+                    <h3>New supply request</h3>
+
+                    <form id="request-form">
+
+                        <label>
+                            Item
+                            <input id="req-item"
+                                   required
+                                   maxlength="100">
+                        </label>
+
+                        <label>
+                            Quantity
+                            <input type="number"
+                                   id="req-qty"
+                                   min="1"
+                                   required>
+                        </label>
+
+                        <div class="form-field">
+
+                            <label for="req-district">
+                                Delivery district
+                            </label>
+
+                            <select id="req-district" required>
+
+                                <option value="">Select district</option>
+                                <option value="Ampara">Ampara</option>
+                                <option value="Anuradhapura">Anuradhapura</option>
+                                <option value="Badulla">Badulla</option>
+                                <option value="Batticaloa">Batticaloa</option>
+                                <option value="Colombo">Colombo</option>
+                                <option value="Galle">Galle</option>
+                                <option value="Gampaha">Gampaha</option>
+                                <option value="Hambantota">Hambantota</option>
+                                <option value="Jaffna">Jaffna</option>
+                                <option value="Kalutara">Kalutara</option>
+                                <option value="Kandy">Kandy</option>
+                                <option value="Kegalle">Kegalle</option>
+                                <option value="Kilinochchi">Kilinochchi</option>
+                                <option value="Kurunegala">Kurunegala</option>
+                                <option value="Mannar">Mannar</option>
+                                <option value="Matale">Matale</option>
+                                <option value="Matara">Matara</option>
+                                <option value="Monaragala">Monaragala</option>
+                                <option value="Mullaitivu">Mullaitivu</option>
+                                <option value="Nuwara Eliya">Nuwara Eliya</option>
+                                <option value="Polonnaruwa">Polonnaruwa</option>
+                                <option value="Puttalam">Puttalam</option>
+                                <option value="Ratnapura">Ratnapura</option>
+                                <option value="Trincomalee">Trincomalee</option>
+                                <option value="Vavuniya">Vavuniya</option>
+
+                            </select>
+
+                        </div>
+
+                        <label>
+                            Delivery location
+                            <input id="req-location"
+                                   required
+                                   maxlength="200">
+                        </label>
+
+                        <label>
+                            Preferred date
+                            <input type="date"
+                                   id="req-date"
+                                   required>
+                        </label>
+
+                        <div class="form-actions">
+
+                            <button class="btn" type="submit">
+                                Send request
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <h3>My requests</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Item</th>
+                                    <th>Quantity</th>
+                                    <th>Delivery district</th>
+                                    <th>Delivery location</th>
+                                    <th>Preferred date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="requests-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Farmer quotation popup -->
+
+                    <dialog id="quotes-panel"
+                            class="quotation-dialog farmer-quotation-dialog">
+
+                        <div class="quotation-dialog-header">
+
+                            <h3 id="quotes-title">Quotations</h3>
+
+                            <button type="button"
+                                    id="farmer-quotes-close"
+                                    class="quotation-close"
+                                    aria-label="Close quotations">
+                                &times;
+                            </button>
+
+                        </div>
+
+                        <p id="farmer-quotes-message"></p>
+
+                        <div class="quotation-table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Supplier</th>
+                                        <th>Unit price</th>
+                                        <th>Total (LKR)</th>
+                                        <th>Stock quantity</th>
+                                        <th>Delivery days</th>
+                                        <th>Notes</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="quotes-body"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </dialog>
+
+                    <!-- Officer advice and rejection reason popup -->
+
+                    <dialog id="advice-panel"
+                            class="quotation-dialog">
+
+                        <div class="quotation-dialog-header">
+
+                            <h3 id="advice-title">Officer advice</h3>
+
+                            <button type="button"
+                                    id="advice-close"
+                                    class="quotation-close"
+                                    aria-label="Close advice">
+                                &times;
+                            </button>
+
+                        </div>
+
+                        <p id="advice-message" class="error"></p>
+
+                        <ul id="advice-list"></ul>
+
+                    </dialog>
+
+                </div>
+
+                <!-- Farmer orders -->
+
+                <div class="view panel hidden" data-title="My orders">
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Request ID</th>
+                                    <th>Supplier</th>
+                                    <th>Agreed price (LKR)</th>
+                                    <th>Order status</th>
+                                    <th>Delivery</th>
+                                    <th>Expected / delivered</th>
+                                    <th>Confirmed at</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="orders-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Crop listings -->
+
+                <div class="view panel hidden" data-title="Crop listings">
+
+                    <form id="crop-form">
+
+                        <input type="hidden" id="crop-id">
+
+                        <label>
+                            Crop
+                            <input id="crop-name"
+                                   required
+                                   maxlength="100">
+                        </label>
+
+                        <label>
+                            Quantity (kg)
+                            <input type="number"
+                                   id="crop-qty"
+                                   min="1"
+                                   required>
+                        </label>
+
+                        <label>
+                            Price per kg (LKR)
+                            <input type="number"
+                                   id="crop-price"
+                                   min="0.01"
+                                   step="0.01"
+                                   required>
+                        </label>
+
+                        <label>
+                        District
+                        <select id="crop-district" required>
+                            <option value="">Select district</option>
+                            <option>Ampara</option>
+                            <option>Anuradhapura</option>
+                            <option>Badulla</option>
+                            <option>Batticaloa</option>
+                            <option>Colombo</option>
+                            <option>Galle</option>
+                            <option>Gampaha</option>
+                            <option>Hambantota</option>
+                            <option>Jaffna</option>
+                            <option>Kalutara</option>
+                            <option>Kandy</option>
+                            <option>Kegalle</option>
+                            <option>Kilinochchi</option>
+                            <option>Kurunegala</option>
+                            <option>Mannar</option>
+                            <option>Matale</option>
+                            <option>Matara</option>
+                            <option>Monaragala</option>
+                            <option>Mullaitivu</option>
+                            <option>Nuwara Eliya</option>
+                            <option>Polonnaruwa</option>
+                            <option>Puttalam</option>
+                            <option>Ratnapura</option>
+                            <option>Trincomalee</option>
+                            <option>Vavuniya</option>
+                        </select>
+                        </label>
+                        <label>
+                            Harvest date
+                            <input type="date"
+                                id="crop-harvest"
+                                required>
+                        </label>
+
+                        <label id="crop-status-label" class="hidden">
+
+                            Status
+
+                            <select id="crop-status">
+                                <option>Available</option>
+                                <option>Sold</option>
+                            </select>
+
+                        </label>
+
+                        <div class="form-actions">
+
+                            <button class="btn"
+                                    type="submit"
+                                    id="crop-submit">
+                                Add listing
+                            </button>
+
+                            <button class="btn small secondary hidden"
+                                    type="button"
+                                    id="crop-cancel">
+                                Cancel edit
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="crop-message" class="error"></p>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Crop</th>
+                                    <th>Qty (kg)</th>
+                                    <th>Price / kg</th>
+                                    <th>District</th>
+                                    <th>Harvest</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="crops-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= SUPPLIER ================= -->
+
+            <section id="supplier" class="hidden">
+
+                <p id="supplier-message" class="error"></p>
+
+                <!-- Supplier overview -->
+
+                <div class="view panel hidden" data-title="Overview">
+
+                    <div id="supplier-overview" class="cards"></div>
+
+                </div>
+
+                <!-- Notifications -->
+
+                <div class="view panel hidden" data-title="Notifications">
+
+                    <div class="notification-header">
+
+                        <h3>Notifications</h3>
+
+                        <button id="notification-refresh"
+                                class="btn small"
+                                type="button">
+                            Refresh
+                        </button>
+
+                    </div>
+
+                    <p id="notification-message" class="error"></p>
+
+                    <div id="notification-list"></div>
+
+                </div>
+
+                <!-- Open supply requests -->
+
+                <div class="view panel hidden" data-title="Open requests">
+
+                    <p class="muted">
+                        Pending requests waiting for a quotation.
+                    </p>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Item</th>
+                                    <th>Quantity</th>
+                                    <th>Delivery location</th>
+                                    <th>Preferred date</th>
+                                    <th>Unit price (LKR)</th>
+                                    <th>Stock quantity</th>
+                                    <th>Delivery days</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="open-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Supplier quotations -->
+
+                <div class="view panel hidden" data-title="My quotations">
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Unit price</th>
+                                    <th>Total</th>
+                                    <th>Stock quantity</th>
+                                    <th>Days</th>
+                                    <th>Status</th>
+                                    <th>Sent</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="my-quotes-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Deliveries -->
+
+                <div class="view panel hidden" data-title="Deliveries">
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Expected</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="deliveries-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Inventory management -->
+
+                <div class="view panel hidden" data-title="Inventory">
+
+                    <form id="inv-form">
+
+                        <input type="hidden" id="inv-id">
+
+                        <label>
+                            Item
+                            <input id="inv-name"
+                                   required
+                                   maxlength="100">
+                        </label>
+
+                        <label>
+
+                            Category
+
+                            <select id="inv-category">
+                                <option>Fertilizer</option>
+                                <option>Seeds</option>
+                                <option>Pesticide</option>
+                                <option>Equipment</option>
+                                <option>Other</option>
+                            </select>
+
+                        </label>
+
+                        <label>
+                            Unit
+                            <input id="inv-unit"
+                                   value="kg"
+                                   required
+                                   maxlength="20">
+                        </label>
+
+                        <label>
+                            Quantity in stock
+                            <input type="number"
+                                   id="inv-qty"
+                                   min="0"
+                                   required>
+                        </label>
+
+                        <label>
+                            Unit price (LKR)
+                            <input type="number"
+                                   id="inv-price"
+                                   min="0.01"
+                                   step="0.01"
+                                   required>
+                        </label>
+
+                        <div class="form-actions">
+
+                            <button class="btn"
+                                    type="submit"
+                                    id="inv-submit">
+                                Add item
+                            </button>
+
+                            <button class="btn small secondary hidden"
+                                    type="button"
+                                    id="inv-cancel">
+                                Cancel edit
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="inv-message" class="error"></p>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Category</th>
+                                    <th>Unit</th>
+                                    <th>In stock</th>
+                                    <th>Unit price</th>
+                                    <th>Updated</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="inv-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Crop marketplace -->
+
+                <div class="view panel hidden" data-title="Browse crops">
+
+                    <form id="browse-form">
+                        <label>
+                        District
+                        <select id="browse-district">
+                        <option value="">All districts</option>
+                            <option>Ampara</option>
+                            <option>Anuradhapura</option>
+                            <option>Badulla</option>
+                            <option>Batticaloa</option>
+                            <option>Colombo</option>
+                            <option>Galle</option>
+                            <option>Gampaha</option>
+                            <option>Hambantota</option>
+                            <option>Jaffna</option>
+                            <option>Kalutara</option>
+                            <option>Kandy</option>
+                            <option>Kegalle</option>
+                            <option>Kilinochchi</option>
+                            <option>Kurunegala</option>
+                            <option>Mannar</option>
+                            <option>Matale</option>
+                            <option>Matara</option>
+                            <option>Monaragala</option>
+                            <option>Mullaitivu</option>
+                            <option>Nuwara Eliya</option>
+                            <option>Polonnaruwa</option>
+                            <option>Puttalam</option>
+                            <option>Ratnapura</option>
+                            <option>Trincomalee</option>
+                            <option>Vavuniya</option>
+                        </select>
+                        </label>
+
+                        <label>
+                            Crop
+                        <input id="browse-crop">
+                        </label>
+
+                        <div class="form-actions">
+                            <button class="btn"
+                                type="submit"
+                                id="browse-btn">
+                                Search
+                            </button>
+                        </div>
+                    </form>
+
+                    <p id="browse-message" class="error"></p>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Crop</th>
+                                    <th>Qty (kg)</th>
+                                    <th>Price / kg</th>
+                                    <th>District</th>
+                                    <th>Harvest</th>
+                                    <th>Farmer</th>
+                                    <th>Contact</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="browse-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= OFFICER ================= -->
+
+            <section id="officer" class="hidden">
+
+                <p id="officer-message" class="error"></p>
+
+                <!-- Officer overview -->
+
+                <div class="view panel hidden" data-title="Overview">
+
+                    <div id="officer-overview" class="cards"></div>
+
+                </div>
+
+                <!-- Pending requests -->
+
+                <div class="view panel hidden" data-title="Pending requests">
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Farmer</th>
+                                    <th>Item</th>
+                                    <th>Quantity</th>
+                                    <th>Delivery location</th>
+                                    <th>Preferred date</th>
+                                    <th>Supplier Quotations</th>
+                                    <th>Remarks</th>
+                                    <th>Decision</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="pending-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Verification history -->
+
+                <div class="view panel hidden" data-title="My decisions">
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Decision</th>
+                                    <th>Remarks</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="decided-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Recommendations -->
+
+                <div class="view panel hidden" data-title="Recommendations">
+
+                    <form id="rec-form">
+
+                        <label>
+                            Request ID
+                            <input type="number"
+                                   id="rec-request"
+                                   min="1"
+                                   required>
+                        </label>
+
+                        <label>
+                            Recommendation
+                            <input id="rec-text"
+                                   maxlength="1000"
+                                   required>
+                        </label>
+
+                        <div class="form-actions">
+
+                            <button class="btn" type="submit">
+                                Send recommendation
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="rec-message" class="error"></p>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Recommendation</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="rec-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Compliance monitoring -->
+
+                <div class="view panel hidden"
+                     data-title="Compliance monitoring">
+
+                    <label>
+
+                        Show requests
+
+                        <select id="comp-filter">
+
+                            <option value="">All</option>
+                            <option>Pending</option>
+                            <option>Approved</option>
+                            <option>Rejected</option>
+                            <option>Confirmed</option>
+
+                        </select>
+
+                    </label>
+
+                    <p id="flag-message" class="error"></p>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Farmer</th>
+                                    <th>Item</th>
+                                    <th>Quantity</th>
+                                    <th>Status</th>
+                                    <th>Reason for flag</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="comp-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <h3>Flags</h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Flag ID</th>
+                                    <th>Request ID</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Raised at</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="flags-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= ADMIN ================= -->
+
+            <section id="admin" class="hidden">
+
+                <p id="admin-message" class="error"></p>
+
+                <!-- Admin overview -->
+
+                <div class="view panel hidden" data-title="Overview">
+
+                    <p id="user-summary" class="muted"></p>
+
+                    <div id="overview" class="cards"></div>
+
+                </div>
+
+                <!-- Analytics -->
+
+                <div class="view panel hidden" data-title="Analytics">
+
+                    <p id="analytics-message" class="error"></p>
+
+                    <div id="analytics-cards" class="cards"></div>
+
+                    <h3>Supply requests by status</h3>
+
+                    <div id="chart-status" class="bars"></div>
+
+                    <h3>Crops on sale by district</h3>
+
+                    <div id="chart-district" class="bars"></div>
+
+                    <h3>Users by role</h3>
+
+                    <div id="chart-roles" class="bars"></div>
+
+                </div>
+
+                <!-- Order monitoring -->
+
+                <div class="view panel hidden" data-title="Orders">
+
+                    <p id="orders-admin-message" class="error"></p>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Request ID</th>
+                                    <th>Farmer</th>
+                                    <th>Supplier</th>
+                                    <th>Agreed price (LKR)</th>
+                                    <th>Status</th>
+                                    <th>Confirmed at</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="orders-admin-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- User management -->
+
+                <div class="view panel hidden" data-title="Users">
+
+                    <!-- Edit user details -->
+
+                    <form id="edit-user-form" class="hidden">
+
+                        <h3>Edit user details</h3>
+
+                        <input type="hidden" id="edit-user-id">
+
+                        <label>
+                            Full name
+                            <input type="text"
+                                   id="edit-user-name"
+                                   maxlength="100"
+                                   required>
+                        </label>
+
+                        <div class="form-field">
+
+                            <label for="edit-user-email">
+                                Email
+                            </label>
+
+                            <input type="email"
+                                   id="edit-user-email"
+                                   required>
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label for="edit-user-district">
+                                District
+                            </label>
+
+                            <select id="edit-user-district">
+
+                                <option value="">Select district</option>
+                                <option>Ampara</option>
+                                <option>Anuradhapura</option>
+                                <option>Badulla</option>
+                                <option>Batticaloa</option>
+                                <option>Colombo</option>
+                                <option>Galle</option>
+                                <option>Gampaha</option>
+                                <option>Hambantota</option>
+                                <option>Jaffna</option>
+                                <option>Kalutara</option>
+                                <option>Kandy</option>
+                                <option>Kegalle</option>
+                                <option>Kilinochchi</option>
+                                <option>Kurunegala</option>
+                                <option>Mannar</option>
+                                <option>Matale</option>
+                                <option>Matara</option>
+                                <option>Monaragala</option>
+                                <option>Mullaitivu</option>
+                                <option>Nuwara Eliya</option>
+                                <option>Polonnaruwa</option>
+                                <option>Puttalam</option>
+                                <option>Ratnapura</option>
+                                <option>Trincomalee</option>
+                                <option>Vavuniya</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="submit" class="btn">
+                                Save changes
+                            </button>
+
+                            <button type="button"
+                                    id="edit-user-cancel"
+                                    class="btn">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <!-- User role filter -->
+
+                    <label>
+
+                        Show
+
+                        <select id="role-filter">
+
+                            <option value="">All roles</option>
+                            <option>Farmer</option>
+                            <option>Supplier</option>
+                            <option>Officer</option>
+                            <option>Admin</option>
+
+                        </select>
+
+                    </label>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>District</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="users-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Create staff account -->
+
+                <div class="view panel hidden"
+                     data-title="Create staff account">
+
+                    <form id="staff-form">
+
+                        <label>
+                            Full name
+                            <input id="staff-name"
+                                   required
+                                   maxlength="100">
+                        </label>
+
+                        <label>
+                            Email
+                            <input type="email"
+                                   id="staff-email"
+                                   required
+                                   maxlength="150">
+                        </label>
+
+                        <label>
+                            Password (at least 8 characters)
+                            <input type="password"
+                                   id="staff-password"
+                                   minlength="8"
+                                   required>
+                        </label>
+
+                        <label>
+
+                            Role
+
+                            <select id="staff-role">
+                                <option>Officer</option>
+                                <option>Admin</option>
+                            </select>
+
+                        </label>
+
+                        <label>
+                            District
+                            <select id="staff-district">
+                                <option value="">Select district</option>
+                                <option>Ampara</option>
+                                <option>Anuradhapura</option>
+                                <option>Badulla</option>
+                                <option>Batticaloa</option>
+                                <option>Colombo</option>
+                                <option>Galle</option>
+                                <option>Gampaha</option>
+                                <option>Hambantota</option>
+                                <option>Jaffna</option>
+                                <option>Kalutara</option>
+                                <option>Kandy</option>
+                                <option>Kegalle</option>
+                                <option>Kilinochchi</option>
+                                <option>Kurunegala</option>
+                                <option>Mannar</option>
+                                <option>Matale</option>
+                                <option>Matara</option>
+                                <option>Monaragala</option>
+                                <option>Mullaitivu</option>
+                                <option>Nuwara Eliya</option>
+                                <option>Polonnaruwa</option>
+                                <option>Puttalam</option>
+                                <option>Ratnapura</option>
+                                <option>Trincomalee</option>
+                                <option>Vavuniya</option>
+                            </select>
+                        </label>
+
+                        <div class="form-actions">
+
+                            <button class="btn" type="submit">
+                                Create account
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- ================= OFFICER QUOTATION POPUP ================= -->
+
+    <dialog id="quotation-dialog" class="quotation-dialog">
+
+        <div class="quotation-dialog-header">
+
+            <h3 id="quotation-dialog-title">
+                Supplier Quotations
+            </h3>
+
+            <button type="button"
+                    id="quotation-dialog-close"
+                    class="quotation-close"
+                    aria-label="Close quotations">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="quotation-table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Supplier</th>
+                        <th>Unit Price</th>
+                        <th>Total Price</th>
+                        <th>Stock</th>
+                        <th>Delivery days</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="quotation-dialog-body"></tbody>
+
+            </table>
+
+        </div>
+
+    </dialog>
+
+    <!-- ================= JAVASCRIPT FILES ================= -->
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/farmer.js"></script>
+    <script src="js/officer.js"></script>
+    <script src="js/supplier.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/crops.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/overview.js"></script>
+    <script src="js/officer-advice.js"></script>
+    <script src="js/role-overview.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>
