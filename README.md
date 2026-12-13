@@ -3,7 +3,6 @@
 
 AgriConnect is a service-oriented agricultural management platform that connects farmers, suppliers, agriculture officers and administrators. The system supports agricultural supply procurement, crop marketing, officer verification and administrative monitoring.
 
-Developed for the CSE5203 – Service Oriented Computing module (PRAC1).
 
 ## System Architecture
 
@@ -89,7 +88,7 @@ Actual passwords and secret keys must not be committed to the repository.
 - Microsoft SQL Server
 - Entity Framework Core CLI
 - Git
-- Visual Studio Code or Visual Studio
+- Visual Studio Code 
 - A modern web browser
 
 SQL Server Management Studio is recommended for database inspection.
@@ -99,7 +98,7 @@ SQL Server Management Studio is recommended for database inspection.
 ### 1. Clone the Repository
 
 ```powershell
-git clone https://github.com/Bininikeshari/AgriConnect.git
+git clone https://github.com/Bininikeshari/AgriConnect
 cd AgriConnect
 ```
 
