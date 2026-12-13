@@ -1,0 +1,7 @@
+@FarmerApi_HostAddress = http://localhost:5001
+
+GET {{FarmerApi_HostAddress}}/api/supply-requests
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###

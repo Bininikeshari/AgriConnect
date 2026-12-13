@@ -1,0 +1,7 @@
+@SupplierApi_HostAddress = http://localhost:5002
+
+GET {{SupplierApi_HostAddress}}/api/quotations/mine
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###

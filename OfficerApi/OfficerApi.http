@@ -1,0 +1,7 @@
+@OfficerApi_HostAddress = http://localhost:5003
+
+GET {{OfficerApi_HostAddress}}/api/officer/pending
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
