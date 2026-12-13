@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgriConnect | Sign in</title>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body class="auth">
+
+    <main class="auth-layout">
+
+        <section class="auth-intro">
+
+            <div class="auth-brand">
+                Agri<span>Connect</span>
+            </div>
+
+            <div class="auth-description">
+
+                <p class="auth-subtitle">
+                    AGRICULTURAL MANAGEMENT PLATFORM
+                </p>
+
+                <h1>Connecting agriculture.<br>Growing together.</h1>
+
+                <p>
+                    A connected platform bringing farmers, suppliers
+                    agriculture officers and administrators together.
+                </p>
+
+                <ul class="auth-features">
+                    <li>Agricultural supply requests</li>
+                    <li>Supplier quotation management</li>
+                    <li>Agriculture officer verification</li>
+                    <li>Crop marketplace</li>
+                    <li>Order and delivery management</li>
+                    <li>Adminstrative monitoring</li>
+                </ul>
+
+            </div>
+
+            <p class="auth-footer">
+                &copy; 2026 AgriConnect. All rights reserved.
+            </p>
+
+        </section>
+
+        <section class="auth-content">
+
+            <div class="auth-box">
+
+                <h2>Welcome to AgriConnect</h2>
+
+                <p class="auth-caption">
+                    Sign in or create an account to get started.
+                </p>
+
+                <div class="tabs">
+                    <button id="tab-login"
+                            class="tab active"
+                            type="button">
+                        Login
+                    </button>
+
+                    <button id="tab-register"
+                            class="tab"
+                            type="button">
+                        Register
+                    </button>
+                </div>
+
+                <p id="message" class="error"></p>
+
+                <form id="login-form" class="panel">
+
+                    <label>Email
+                        <input type="email"
+                               id="login-email"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               required>
+                    </label>
+
+                    <label>Password
+                        <input type="password"
+                               id="login-password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+                    </label>
+
+                    <button class="btn" type="submit">
+                        Login
+                    </button>
+
+                </form>
+
+                <form id="register-form" class="panel hidden">
+
+                    <label>Full name
+                        <input id="reg-name"
+                               placeholder="Enter your full name"
+                               required>
+                    </label>
+
+                    <label>Email
+                        <input type="email"
+                               id="reg-email"
+                               placeholder="Enter your email"
+                               required>
+                    </label>
+
+                    <label>Password (at least 8 characters)
+                        <input type="password"
+                               id="reg-password"
+                               placeholder="Create a password"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+                    </label>
+
+                    <label>I am a
+                        <select id="reg-role">
+                            <option>Farmer</option>
+                            <option>Supplier</option>
+                        </select>
+                    </label>
+
+                    <label>District
+                        <select id="reg-district" required>
+                            <option value="">Select district</option>
+                            <option>Ampara</option>
+                            <option>Anuradhapura</option>
+                            <option>Badulla</option>
+                            <option>Batticaloa</option>
+                            <option>Colombo</option>
+                            <option>Galle</option>
+                            <option>Gampaha</option>
+                            <option>Hambantota</option>
+                            <option>Jaffna</option>
+                            <option>Kalutara</option>
+                            <option>Kandy</option>
+                            <option>Kegalle</option>
+                            <option>Kilinochchi</option>
+                            <option>Kurunegala</option>
+                            <option>Mannar</option>
+                            <option>Matale</option>
+                            <option>Matara</option>
+                            <option>Monaragala</option>
+                            <option>Mullaitivu</option>
+                            <option>Nuwara Eliya</option>
+                            <option>Polonnaruwa</option>
+                            <option>Puttalam</option>
+                            <option>Ratnapura</option>
+                            <option>Trincomalee</option>
+                            <option>Vavuniya</option>
+                        </select>
+                    </label>
+
+                    <button class="btn" type="submit">
+                        Register
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+
+</body>
+</html>
